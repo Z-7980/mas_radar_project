@@ -1,0 +1,41 @@
+# 阵营使用 R（红方）或 B（蓝方）。
+team: B
+
+camera:
+  # test：静态图，hik：海康，video：录像路径或摄像头编号。
+  # 主程序默认回放录像，test 模式只读取 test_image 一次。
+  mode: video
+  test_image: assets/samples/test_image.jpg
+  # 实拍录像路径相对视觉端目录解析，可以改为普通摄像头编号。
+  video_source: assets/samples/Mas_Radar_Test_2609.avi
+  # 海康曝光单位为微秒，按现场光照给红、蓝阵营分别配置。
+  exposure_us:
+    R: 17000
+    B: 17500
+  gain: 17.9
+
+serial:
+  # test：禁用物理串口，serial：连接裁判串口。
+  mode: test
+  # Windows 用 COM 号，Linux 填设备路径。实际发送需另设 mode 为 serial。
+  port: /dev/ttyACM0
+
+wireless:
+  # 单机回环使用 127.0.0.1，双机时填写无线端的业务网地址。
+  peer_host: 127.0.0.1
+  # A 端向 B 的 53201 发配置，监听 53200 接收 B 的报文和心跳。
+  peer_port: 53201
+  listen_port: 53200
+
+detection:
+  # 两级检测分别设置阈值，车框阶段低阈值保留候选，装甲阶段单独过滤。
+  car_confidence: 0.10
+  armor_confidence: 0.50
+
+calibration:
+  # 标定可以选用与主程序不同的采集源。
+  # 标定源应与运行时的相机机位和图像尺寸匹配。
+  camera_mode: video
+  video_source: assets/samples/Mas_Radar_Test_2609.avi
+  # 只有海康标定会使用这项曝光参数，读录像时由文件提供图像。
+  exposure_us: 16000

@@ -185,7 +185,7 @@ class SerialFrameBuilder:
     ) -> bytes:
         """生成 0x0A05 增益状态、哨兵姿态与机器人主要状态包。"""
         for name, values in (
-            ("hero", hero),
+            ("Heavy", hero),
             ("eng", eng),
             ("inf3", inf3),
             ("inf4", inf4),
@@ -327,7 +327,7 @@ class BusinessDecoder:
 
         if frame.cmd_id == CMD_ROBOT_POSITION and payload_len == 24:
             values = struct.unpack("<12h", payload)
-            names = ["hero", "eng", "inf3", "inf4", "aerial", "sentry"]
+            names = ["Heavy", "eng", "inf3", "inf4", "aerial", "sentry"]
             return {
                 "cmd": "0x0A01",
                 "payload_len": payload_len,
@@ -345,7 +345,7 @@ class BusinessDecoder:
                 "payload_len": payload_len,
                 "length_valid": True,
                 "hp": {
-                    "hero": values[0],
+                    "Heavy": values[0],
                     "eng": values[1],
                     "inf3": values[2],
                     "inf4": values[3],
@@ -360,7 +360,7 @@ class BusinessDecoder:
                 "payload_len": payload_len,
                 "length_valid": True,
                 "ammo": {
-                    "hero": values[0],
+                    "Heavy": values[0],
                     "inf3": values[1],
                     "inf4": values[2],
                     "aerial": values[3],
@@ -391,7 +391,7 @@ class BusinessDecoder:
                 values = struct.unpack("<" + ("BHBBH" * 5) + "B" + ("B" * 5), payload)
                 robot_statuses = values[26:31]
 
-            names = ["hero", "eng", "inf3", "inf4", "sentry"]
+            names = ["Heavy", "eng", "inf3", "inf4", "sentry"]
             buffs = {}
             for index, name in enumerate(names):
                 base = index * 5
@@ -432,18 +432,18 @@ class BusinessDecoder:
     def _default_result(command: str) -> dict:
         """为已知业务命令构造完整零值结果，供异常长度包安全降级。"""
         if command == "0x0A01":
-            names = ["hero", "eng", "inf3", "inf4", "aerial", "sentry"]
+            names = ["Heavy", "eng", "inf3", "inf4", "aerial", "sentry"]
             return {
                 "cmd": command,
                 "positions": {name: {"x": 0, "y": 0} for name in names},
             }
 
         if command == "0x0A02":
-            names = ["hero", "eng", "inf3", "inf4", "sentry"]
+            names = ["Heavy", "eng", "inf3", "inf4", "sentry"]
             return {"cmd": command, "hp": {name: 0 for name in names}}
 
         if command == "0x0A03":
-            names = ["hero", "inf3", "inf4", "aerial", "sentry"]
+            names = ["Heavy", "inf3", "inf4", "aerial", "sentry"]
             return {"cmd": command, "ammo": {name: 0 for name in names}}
 
         if command == "0x0A04":
@@ -458,7 +458,7 @@ class BusinessDecoder:
             }
 
         if command == "0x0A05":
-            names = ["hero", "eng", "inf3", "inf4", "sentry"]
+            names = ["Heavy", "eng", "inf3", "inf4", "sentry"]
             zero_buff = {"heal": 0, "cool": 0, "def": 0, "vuln": 0, "atk": 0}
             return {
                 "cmd": command,

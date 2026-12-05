@@ -1,5 +1,5 @@
 # 厦门理工学院PFA战队单目相机雷达站算法开源（含机器人、装甲板识别模型）
- **【已更新最新的串口通信协议，国赛即插即用！！！】** 
+
 
 
 【全场透视！979.6s有效标记定位！｜厦门理工学院雷达机器人研发方案分享】 https://www.bilibili.com/video/BV1jD421g7ab/
@@ -41,119 +41,89 @@
 ![硬件推荐](images/image6.JPG)
 
 
-#### 配置环境
-1.  pip install -r requirements.txt 
-2.  如需加速模型推理，请安装tensorrt版本8.6.1（安装教程网上有）
-3.  安装好tensorrt后，运行onnx2engine.py,模型转换完成后，修改main.py 621行，更换为engine模型
-4.  如需使用海康相机，请先安装好对应平台的MVS客户端，测试相机通过后再运行本项目
+#### 本地运行
 
+从视觉端目录运行以下命令。默认播放蓝方实拍录像并使用模拟串口。
 
-#### 标定指南
-1. 每场比赛开始前，需对雷达进行标定，使用calibration.py 脚本，先修改参数后运行。
-2. 选择标定模式（test':测试模式,'hik':海康相机,'video':USB相机（videocapture）），己方阵营（test模式只能为蓝方），calibration.py 360、362行
-3. 运行calibration.py，将相机视角调节合适后，点击“开始标定”
-4. 依次点击相机视图和地图视图 **地面** 对应对应的四组、八个点（白色）后，点击切换高度
-5. 依次点击相机视图和地图视图 **R型高地** 对应对应的四组、八个点（绿色）后，点击切换高度
-6. 依次点击相机视图和地图视图 **环型高地** 对应对应的四组、八个点后（蓝色），点击保存计算
-![标定演示](images/calibration.JPG)
-
-
-#### 运行指南（标定完成后）
-1. 更改main.py 628行的串口名（不使用串口测试的话请注释628-635行，这部分为串口收发线程）
-2. 修改运行模式---'test':测试模式,'hik':海康相机,'video':USB相机（videocapture）main.py 627行，默认为test
-3. 修改己方阵营，test模式只能为蓝方，main.py 17行
-4. 运行main.py文件，出现如下图所示则运行成功（标记进度全为-1表示没有连接到裁判系统）
-![运行图例](images/image3.JPG)
-5. 在云台手端，切换飞镖锁定目标触发双倍易伤
-6. 如果运行帧率太低，1fps左右，考虑是torch或者onnx没有安装GPU版本，如果不行，请转换为trt模型加速推理
-
-
-#### 文件目录结构
-
-
-```
-\---pfa_vision_radar
-    |   arrays_test_blue.npy # 蓝方测试变换矩阵
-    |   arrays_test_red.npy # 红方测试变换矩阵
-    |   calibration.py # 标定部分代码
-    |   detect_function.py # 目标检测代码封装
-    |   export.py # 模型类型转换代码
-    |   hik_camera.py # 海康相机支持代码
-    |   information_ui.py # 裁判系统消息显示UI
-    |   LICENSE # 开源许可
-    |   main.py # 主程序运行代码
-    |   onnx2engine.py # onnx模型转engine模型
-    |   README.en.md
-    |   README.md
-    |   requirements.txt # 环境依赖文件
-    |   test.py # 测试代码
-    |
-    +---images # 需求图片文件夹
-    |       calibration.JPG # 标定
-    |       image1.jpg
-    |       image2.png
-    |       image3.JPG
-    |       image4.jpg
-    |       map.jpg # 地图图片
-    |       map_blue.jpg # 蓝方视角地图
-    |       map_mask.jpg # 地图掩码（用于透视变换高度选择）
-    |       map_red.jpg # 红方视角地图
-    |       map_red_s_mask.jpg
-    |       test_image.jpg # 测试鸟瞰图
-    |       全国第一.jpg 
-    |
-    +---models
-    |   |   armor.onnx # 装甲板识别模型
-    |   |   car.onnx # 机器人识别模型
-    |   |   common.py
-    |   |   experimental.py
-    |   |   yolo.py
-    |   |
-    |
-    +---MvImport # 海康威视相机驱动代码
-    |   |   CameraParams_const.py
-    |   |   CameraParams_header.py
-    |   |   MvCameraControl_class.py
-    |   |   MvErrorDefine_const.py
-    |   |   PixelType_header.py
-    |   |
-    |
-    +---RM_serial_py # RM裁判系统通信代码
-    |   |   example_receive.py # 接收示例代码
-    |   |   example_send.py # 发送示例代码
-    |   |   ser_api.py # 裁判系统通信代码函数封装
-    |   |
-    |
-    +---utils # YOLOv5目标检测工具包
-    |   |   activations.py
-    |   |   augmentations.py
-    |   |   autoanchor.py
-    |   |   autobatch.py
-    |   |   callbacks.py
-    |   |   dataloaders.py
-    |   |   downloads.py
-    |   |   general.py
-    |   |   loss.py
-    |   |   metrics.py
-    |   |   plots.py
-    |   |   torch_utils.py
-    |   |   triton.py
-    |   |   __init__.py
-    |   |
-    |   |
-    |   +---segment
-    |   |   |   augmentations.py
-    |   |   |   dataloaders.py
-    |   |   |   general.py
-    |   |   |   loss.py
-    |   |   |   metrics.py
-    |   |   |   plots.py
-    |   |   |   __init__.py
-    |   |   |
-    |   |
-    |   
+```bash
+python main.py
+python main.py --team B --camera-mode test --headless
+python calibrate.py --camera-mode test --team B
+python -m tools.wireless.rf_link_monitor --peer 127.0.0.1
+python -m tools.wireless.link_selftest --help
 ```
 
+在 `configs/radar.yaml` 设置阵营、相机参数、串口、B 机地址和检测阈值。`--team`、`--camera-mode`、`--serial-mode`、`--serial-port` 和 `--peer-host` 可在本次启动时覆盖配置。测试图只推理一次，主循环继续处理无线状态。窗口打开时按 Esc 结束程序，关闭窗口后用 Ctrl+C 结束后台程序。
+
+样例在 assets/samples/。录像模式和标定默认读取实拍 `Mas_Radar_Test_2609.avi`，`Mas_Radar_Test_2604.avi` 为 RViz 演示。切换机位或画面尺寸时需要重新标定。海康模式需要 MVS SDK。录像和静态图优先使用 ONNX Runtime CUDA，CUDA 不可用时使用 CPU。海康模式有本机可用的 TensorRT 引擎时优先使用该引擎。类别信息来自 `models/` 中的 ONNX 元数据，TensorRT 使用同名 ONNX 文件。
+
+标定工具对每层采集四对图像与地图对应点，分别写入 `assets/calibration/calib_red.npy` 或 `calib_blue.npy`。红方旧文件内容为空，需要按实际机位重新标定。
+
+#### Linux 安装与联调
+
+目标环境为 Ubuntu 24.04、Python 3.12。使用虚拟环境安装，视频预览和标定需要图形桌面。
+
+```bash
+sudo apt update
+sudo apt install python3-venv python3-dev libgl1 libglib2.0-0 libxcb-xinerama0 libxkbcommon-x11-0
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+```
+
+先按 [PyTorch 官方安装页面](https://pytorch.org/get-started/locally/) 选择 Linux 和目标 GPU 的 CUDA 版本，安装匹配的 torch、torchvision，再执行：
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip check
+python main.py --team B --camera-mode video --serial-mode test
+```
+
+ONNX Runtime 使用 GPU 包，其 CUDA、cuDNN 版本需匹配目标环境，见 [官方安装说明](https://onnxruntime.ai/docs/install/)。CPU 回退由同一 GPU 包提供。实际串口在配置中填写 `/dev/ttyACM0` 或 `/dev/ttyUSB0`，设备访问权限按本机串口组设置。海康实机另需安装 Linux MVS SDK 并加载其环境变量。
+
+生成的模型统一放在 `models/`，转换脚本位于 `tools/models/`。已有 ONNX 时，在 Linux 目标机安装适配的 TensorRT 后执行：
+
+```bash
+python -m tools.models.onnx2engine
+```
+
+该命令读取 `models/car.onnx`、`models/armor.onnx`，写出同目录的 `.engine`。引擎需要在目标 GPU 和 TensorRT 环境生成。训练 `.pt` 转 ONNX 时可执行 `python -m tools.models.export --weights /path/to/car.pt --include onnx --device cpu`，输出为 `models/car.onnx`。权重类别名称来自 ONNX 的元数据。
+
+红方现有标定文件内容为 `None`。在红方实际机位运行 `python calibrate.py --team R --camera-mode hik`，对四个高度层分别选择四组点并保存，再启动红方主程序。PFA 示例包含另一机位的两层矩阵，本工程保留四层标定结构。
+
+#### 目录结构
+
+```text
+mas_radar_vision/
+├── main.py                 # 主控入口
+├── calibrate.py            # 四层透视标定入口
+├── configs/radar.yaml      # 运行与标定参数
+├── models/                 # ONNX 和 TensorRT 权重
+├── assets/
+│   ├── field/              # 场地图与分层掩码
+│   ├── calibration/        # 红、蓝标定矩阵
+│   └── samples/            # 测试图和录像
+├── radar/
+│   ├── config.py           # YAML 加载、命令行覆盖和路径解析
+│   ├── core/               # 常量、数据契约与统一状态快照
+│   ├── driver/             # 最新帧采集与海康驱动
+│   ├── vision/             # 检测、四层透视投影与识别流水线
+│   ├── decision/           # 小局决策、易伤、加固、赛事密钥上报
+│   ├── comm/               # 裁判串口、协议编解码与跨机 UDP
+│   └── display/            # OpenCV 主显示、无线面板与标定窗口
+├── third_party/            # YOLOv5 和海康 SDK 绑定
+└── tools/
+    ├── armor/              # 受击数据采集和加固收益回放
+    ├── calibration/        # 旧版标定工具
+    ├── models/             # YOLOv5 导出与 TensorRT 转换
+    ├── wireless/           # 跨机 UDP 自检和独立无线监控
+    ├── serial/             # 裁判串口收发示例
+    └── notes/              # 旧版定位笔记
+```
+
+装甲受击数据采集与本地回放命令见 [装甲工具说明](tools/armor/README_armor_hits.md)。
+
+视觉定位以厘米输出，`WorldState` 优先采用有效视觉点，缺失的对方车位置由新鲜的 `0x0A01` 补充。显示与裁判封装共用同一份坐标快照。`serial.mode=test` 使用模拟收发，`serial.mode=serial` 启用物理串口。加固决策依赖经确认的受击统计，采集接口待联调。
 
 #### 原理介绍与理论支持
 1. 目标检测基于计算机视觉业内成熟的网络YOLOv5优化而来，添加了小目标检测降采样层，提升小目标检测能力；采用双层神经网络，先检测机器人目标，再把机器人目标ROI出来，进行装甲板识别，实现超大范围的机器人目标及其装甲板的精确检测。
@@ -182,6 +152,6 @@
 4. 如果对你有帮助的话帮忙点个star
 
 #### 已知问题及解决方法
-1. 使用MV-CA016-10UC相机，Gain值设置失败，可以降低main.py 268行Gain的数值，或者直接注释掉该行
+1. 使用MV-CA016-10UC相机，Gain值设置失败，可以降低`configs/radar.yaml` 中的 `camera.gain`的数值，或者直接注释掉该行
 
 
