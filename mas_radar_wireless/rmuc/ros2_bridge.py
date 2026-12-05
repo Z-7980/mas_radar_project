@@ -187,7 +187,7 @@ class RadarParseEmWaveRos2Bridge:
             msg = RadarParseEmWave0A02RobotHp()
             self._fill_header(msg, "rmuc_0a02")
             hp = decoded.get("hp", {})
-            msg.hero_hp = self._uint16(hp.get("hero"))
+            msg.hero_hp = self._uint16(hp.get("Heavy"))
             msg.engineer_hp = self._uint16(hp.get("eng"))
             msg.infantry3_hp = self._uint16(hp.get("inf3"))
             msg.infantry4_hp = self._uint16(hp.get("inf4"))
@@ -198,7 +198,7 @@ class RadarParseEmWaveRos2Bridge:
             msg = RadarParseEmWave0A03RobotAmmo()
             self._fill_header(msg, "rmuc_0a03")
             ammo = decoded.get("ammo", {})
-            msg.hero_ammo = self._uint16(ammo.get("hero"))
+            msg.hero_ammo = self._uint16(ammo.get("Heavy"))
             msg.infantry3_ammo = self._uint16(ammo.get("inf3"))
             msg.infantry4_ammo = self._uint16(ammo.get("inf4"))
             msg.aerial_ammo = self._uint16(ammo.get("aerial"))
@@ -237,7 +237,7 @@ class RadarParseEmWaveRos2Bridge:
     def _fill_position_msg(msg: RadarParseEmWave0A01RobotPosition, positions: dict) -> None:
         """填充 0x0A01 机器人位置消息。"""
         mapping = {
-            "hero": ("hero_x", "hero_y"),
+            "Heavy": ("hero_x", "hero_y"),
             "eng": ("engineer_x", "engineer_y"),
             "inf3": ("infantry3_x", "infantry3_y"),
             "inf4": ("infantry4_x", "infantry4_y"),
@@ -253,7 +253,7 @@ class RadarParseEmWaveRos2Bridge:
         """填充 V2 版 0x0A05 增益、哨兵姿态和主要状态消息。"""
         buffs = decoded.get("buffs", {})
         prefix_map = {
-            "hero": "hero",
+            "Heavy": "hero",
             "eng": "engineer",
             "inf3": "infantry3",
             "inf4": "infantry4",
@@ -269,7 +269,7 @@ class RadarParseEmWaveRos2Bridge:
 
         statuses = decoded.get("robot_statuses", {})
         msg.sentry_posture = self._uint8(decoded.get("sentry_posture"))
-        msg.hero_status = self._uint8(statuses.get("hero"))
+        msg.hero_status = self._uint8(statuses.get("Heavy"))
         msg.engineer_status = self._uint8(statuses.get("eng"))
         msg.infantry3_status = self._uint8(statuses.get("inf3"))
         msg.infantry4_status = self._uint8(statuses.get("inf4"))

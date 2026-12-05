@@ -191,7 +191,7 @@ class RadarUdpBridge:
         """上行一个装甲受击事件（2027 规则 5.2 自适应装甲加固命中流）。
 
         2026 解调链路暂不产生命中事件；待 2027 通信协议明确装甲受击信息的空口定义后，
-        由解调侧在解析到命中坐标时调用本方法，A 机 rf_link 会转交 FortifyManager.feed_hit。
+        由解调侧在解析到命中坐标时调用本方法，A 机 rf_link 会将其保留在诊断缓存中。
         """
         if not self._active or not self.ok:
             return

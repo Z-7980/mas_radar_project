@@ -246,7 +246,7 @@
     </section>
 
     <div class="card cmd-card tx-area info-only" data-cmd-card="0x0A01">
-      <div class="cmd-title"><span>0x0A01 机器人位置</span><span>单位 cm，顺序：英雄、工程、步兵3、步兵4、空中、哨兵</span></div>
+      <div class="cmd-title"><span>0x0A01 机器人位置</span><span>单位 cm，顺序：重装、工程、步兵3、步兵4、空中、哨兵</span></div>
       <label><input data-cmd-enabled="0x0A01" type="checkbox" style="width:auto;margin-right:6px;" onchange="markTxDataDirty()">启用 0x0A01</label>
       <div id="positionFields" class="grid2"></div>
     </div>
@@ -256,7 +256,7 @@
     </section>
 
     <div class="card cmd-card tx-area info-only" data-cmd-card="0x0A02">
-      <div class="cmd-title"><span>0x0A02 机器人血量</span><span>英雄、工程、步兵3、步兵4、哨兵；协议保留位自动补 0</span></div>
+      <div class="cmd-title"><span>0x0A02 机器人血量</span><span>重装、工程、步兵3、步兵4、哨兵；协议保留位自动补 0</span></div>
       <label><input data-cmd-enabled="0x0A02" type="checkbox" style="width:auto;margin-right:6px;" onchange="markTxDataDirty()">启用 0x0A02</label>
       <div id="hpFields" class="grid2"></div>
     </div>
@@ -266,7 +266,7 @@
     </section>
 
     <div class="card cmd-card tx-area info-only" data-cmd-card="0x0A03">
-      <div class="cmd-title"><span>0x0A03 剩余发弹量</span><span>英雄、步兵3、步兵4、空中、哨兵</span></div>
+      <div class="cmd-title"><span>0x0A03 剩余发弹量</span><span>重装、步兵3、步兵4、空中、哨兵</span></div>
       <label><input data-cmd-enabled="0x0A03" type="checkbox" style="width:auto;margin-right:6px;" onchange="markTxDataDirty()">启用 0x0A03</label>
       <div id="ammoFields" class="grid2"></div>
     </div>
@@ -319,13 +319,13 @@ const flashSeq = {};
 const flashUntil = {};
 const packetOrder = ['0x0A06','0x0A01','0x0A02','0x0A03','0x0A04','0x0A05'];
 const robots = [
-  ['hero','英雄'], ['eng','工程'], ['inf3','步兵3'], ['inf4','步兵4'], ['aerial','空中'], ['sentry','哨兵']
+  ['Heavy','重装'], ['eng','工程'], ['inf3','步兵3'], ['inf4','步兵4'], ['aerial','空中'], ['sentry','哨兵']
 ];
-const hpNames = [['hero','英雄'], ['eng','工程'], ['inf3','步兵3'], ['inf4','步兵4'], ['sentry','哨兵']];
-const ammoNames = [['hero','英雄'], ['inf3','步兵3'], ['inf4','步兵4'], ['aerial','空中'], ['sentry','哨兵']];
-const buffNames = [['buff_hero','英雄'], ['buff_eng','工程'], ['buff_inf3','步兵3'], ['buff_inf4','步兵4'], ['buff_sentry','哨兵']];
+const hpNames = [['Heavy','重装'], ['eng','工程'], ['inf3','步兵3'], ['inf4','步兵4'], ['sentry','哨兵']];
+const ammoNames = [['Heavy','重装'], ['inf3','步兵3'], ['inf4','步兵4'], ['aerial','空中'], ['sentry','哨兵']];
+const buffNames = [['buff_hero','重装'], ['buff_eng','工程'], ['buff_inf3','步兵3'], ['buff_inf4','步兵4'], ['buff_sentry','哨兵']];
 const buffLabels = ['回血增益','热量冷却增益','防御增益','易伤状态','攻击增益','哨兵姿态'];
-const robotStatusNames = [['hero','英雄'], ['eng','工程'], ['inf3','步兵3'], ['inf4','步兵4'], ['sentry','哨兵']];
+const robotStatusNames = [['Heavy','重装'], ['eng','工程'], ['inf3','步兵3'], ['inf4','步兵4'], ['sentry','哨兵']];
 const robotStatusLabels = ['存活', '战亡', '无敌不虚弱', '无敌且虚弱'];
 const fieldItems = [
   {key:'enemy_supply_zone', label:'bit 0：对方补给区占领状态', type:'binary', bit:0},
